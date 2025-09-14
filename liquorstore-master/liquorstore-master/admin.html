@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Panel de Administración - Mordelon Express</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;0,700;0,800;1,200;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+    
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+      .admin-section {
+        padding: 20px 0;
+        background-image: url('https://tb-static.uber.com/prod/enhanced-images/image-touchup-v1/7b8e308f0301a2eeb98d7cdeb873fa9d/dece2b2baabfc1ea2263c7932e3d4f64.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+        position: relative;
+      }
+      
+      .admin-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1;
+      }
+      
+      .admin-section .container {
+        position: relative;
+        z-index: 2;
+      }
+      
+      .admin-header {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+      
+      .admin-content {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+      }
+      
+      .btn-admin {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 25px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin: 5px;
+      }
+      
+      .btn-admin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        color: white;
+      }
+      
+      .btn-danger-admin {
+        background: linear-gradient(45deg, #dc3545, #c82333);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-danger-admin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        color: white;
+      }
+      
+      .btn-success-admin {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-success-admin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        color: white;
+      }
+      
+      .btn-warning-admin {
+        background: linear-gradient(45deg, #ffc107, #fd7e14);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 15px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+      
+      .btn-warning-admin:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        color: white;
+      }
+      
+      .product-card {
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+      
+      .product-card:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+      
+      .product-image {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        object-fit: cover;
+        margin-bottom: 15px;
+      }
+      
+      .form-control-admin {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 12px 15px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+      }
+      
+      .form-control-admin:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+      
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+      
+      .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      
+      .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      
+      .modal-content {
+        border-radius: 15px;
+        border: none;
+      }
+      
+      .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px 15px 0 0;
+      }
+      
+      .back-home {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        z-index: 1000;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 10px 15px;
+        border-radius: 8px;
+      }
+      
+      .back-home:hover {
+        color: #feca57;
+        text-decoration: none;
+        background: rgba(0, 0, 0, 0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-home">
+      <i class="fa fa-arrow-left"></i> Volver al sitio
+    </a>
+
+    <section class="admin-section">
+      <div class="container">
+        <div class="admin-header">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h1><i class="fa fa-cogs mr-3"></i>Panel de Administración</h1>
+              <p class="mb-0">Gestiona los productos de Mordelon Express</p>
+            </div>
+            <div class="col-md-4 text-right">
+              <button class="btn btn-admin" onclick="showAddProductModal()">
+                <i class="fa fa-plus mr-2"></i>Agregar Producto
+              </button>
+              <button class="btn btn-danger-admin" onclick="logout()">
+                <i class="fa fa-sign-out-alt mr-2"></i>Cerrar Sesión
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="admin-content">
+          <!-- Estadísticas -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="totalProducts">0</div>
+              <div class="stat-label">Total Productos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="activeProducts">0</div>
+              <div class="stat-label">Productos Activos</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="totalCategories">0</div>
+              <div class="stat-label">Categorías</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="avgPrice">$0</div>
+              <div class="stat-label">Precio Promedio</div>
+            </div>
+          </div>
+          
+          <!-- Filtros -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <input type="text" class="form-control-admin" id="searchProduct" placeholder="Buscar productos..." onkeyup="filterProducts()">
+            </div>
+            <div class="col-md-3">
+              <select class="form-control-admin" id="categoryFilter" onchange="filterProducts()">
+                <option value="">Todas las categorías</option>
+                <option value="completos">Completos</option>
+                <option value="chorrillana">Chorrillana</option>
+                <option value="churrascos">Churrascos</option>
+                <option value="hamburguesas">Hamburguesas</option>
+                <option value="papas">Papas Fritas</option>
+                <option value="bebidas">Bebidas</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select class="form-control-admin" id="statusFilter" onchange="filterProducts()">
+                <option value="">Todos los estados</option>
+                <option value="active">Activos</option>
+                <option value="inactive">Inactivos</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Lista de productos -->
+          <div id="productsList">
+            <!-- Los productos se cargarán dinámicamente -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal para agregar/editar producto -->
+    <div class="modal fade" id="productModal" tabindex="-1" role="dialog">
+      <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Agregar Producto</h5>
+            <button type="button" class="close text-white" data-dismiss="modal">
+              <span>&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form id="productForm">
+              <input type="hidden" id="productId">
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="productName">Nombre del Producto</label>
+                    <input type="text" class="form-control-admin" id="productName" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="productPrice">Precio</label>
+                    <input type="number" class="form-control-admin" id="productPrice" min="0" step="100" required>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="productCategory">Categoría</label>
+                    <select class="form-control-admin" id="productCategory" required>
+                      <option value="">Seleccionar categoría</option>
+                      <option value="completos">Completos</option>
+                      <option value="chorrillana">Chorrillana</option>
+                      <option value="churrascos">Churrascos</option>
+                      <option value="hamburguesas">Hamburguesas</option>
+                      <option value="papas">Papas Fritas</option>
+                      <option value="bebidas">Bebidas</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="productStatus">Estado</label>
+                    <select class="form-control-admin" id="productStatus" required>
+                      <option value="active">Activo</option>
+                      <option value="inactive">Inactivo</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="productDescription">Descripción</label>
+                <textarea class="form-control-admin" id="productDescription" rows="3"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="productImage">URL de la Imagen</label>
+                <input type="url" class="form-control-admin" id="productImage" placeholder="https://ejemplo.com/imagen.jpg">
+              </div>
+              
+              <div class="form-group">
+                <label for="productIngredients">Ingredientes (opcional)</label>
+                <input type="text" class="form-control-admin" id="productIngredients" placeholder="Ingredientes separados por comas">
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-admin" onclick="saveProduct()">
+              <i class="fa fa-save mr-2"></i>Guardar Producto
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+      // Verificar si el usuario es administrador
+      document.addEventListener('DOMContentLoaded', function() {
+        const userLoggedIn = localStorage.getItem('userLoggedIn');
+        const userEmail = localStorage.getItem('userEmail');
+        
+        if (userLoggedIn !== 'true' || userEmail !== 'admin@mordelon.com') {
+          alert('Acceso denegado. Solo los administradores pueden acceder a esta página.');
+          window.location.href = 'login.html';
+          return;
+        }
+        
+        loadProducts();
+        updateStats();
+      });
+      
+      // Productos de ejemplo
+      let products = [
+        {
+          id: 1,
+          name: 'Completo Italiano',
+          price: 4500,
+          category: 'completos',
+          description: 'Pan fresco, vienesa, tomate, palta, mayo casera y sauerkraut',
+          image: 'https://chocale.cl/wp-content/uploads/2022/05/completo-domino-italiano-dia.jpg',
+          ingredients: 'Pan, vienesa, tomate, palta, mayo, sauerkraut',
+          status: 'active'
+        },
+        {
+          id: 2,
+          name: 'Coca Cola',
+          price: 2400,
+          category: 'bebidas',
+          description: 'Bebida gaseosa refrescante',
+          image: 'https://mcdonalds.es/api/cms/images/Z4095JbqstJ99nNI_Hero-cocacola_desk.png?rect=524,0,873,679&auto=compress&fm=webp',
+          ingredients: 'Agua carbonatada, azúcar, colorante',
+          status: 'active'
+        },
+        {
+          id: 3,
+          name: 'Churrasco Italiano',
+          price: 12000,
+          category: 'churrascos',
+          description: 'Carne de res, tomate, palta y mayo casera',
+          image: 'https://comedera.com/wp-content/uploads/sites/9/2025/08/churrasco-italiano.jpg',
+          ingredients: 'Pan, carne de res, tomate, palta, mayo',
+          status: 'active'
+        }
+      ];
+      
+      function loadProducts() {
+        const productsList = document.getElementById('productsList');
+        productsList.innerHTML = '';
+        
+        products.forEach(product => {
+          const productCard = createProductCard(product);
+          productsList.appendChild(productCard);
+        });
+      }
+      
+      function createProductCard(product) {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        div.innerHTML = `
+          <div class="row align-items-center">
+            <div class="col-md-2">
+              <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/100x100?text=Sin+Imagen'">
+            </div>
+            <div class="col-md-4">
+              <h5>${product.name}</h5>
+              <p class="mb-1"><strong>Categoría:</strong> ${getCategoryName(product.category)}</p>
+              <p class="mb-1"><strong>Precio:</strong> $${product.price.toLocaleString()}</p>
+              <p class="mb-1"><strong>Estado:</strong> 
+                <span class="badge ${product.status === 'active' ? 'badge-success' : 'badge-secondary'}">
+                  ${product.status === 'active' ? 'Activo' : 'Inactivo'}
+                </span>
+              </p>
+            </div>
+            <div class="col-md-4">
+              <p class="mb-1"><strong>Descripción:</strong></p>
+              <p class="text-muted small">${product.description}</p>
+              ${product.ingredients ? `<p class="mb-0"><strong>Ingredientes:</strong> ${product.ingredients}</p>` : ''}
+            </div>
+            <div class="col-md-2 text-right">
+              <button class="btn btn-warning-admin btn-sm mb-2" onclick="editProduct(${product.id})">
+                <i class="fa fa-edit"></i>
+              </button>
+              <br>
+              <button class="btn btn-danger-admin btn-sm" onclick="deleteProduct(${product.id})">
+                <i class="fa fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        return div;
+      }
+      
+      function getCategoryName(category) {
+        const categories = {
+          'completos': 'Completos',
+          'chorrillana': 'Chorrillana',
+          'churrascos': 'Churrascos',
+          'hamburguesas': 'Hamburguesas',
+          'papas': 'Papas Fritas',
+          'bebidas': 'Bebidas'
+        };
+        return categories[category] || category;
+      }
+      
+      function updateStats() {
+        const totalProducts = products.length;
+        const activeProducts = products.filter(p => p.status === 'active').length;
+        const categories = [...new Set(products.map(p => p.category))].length;
+        const avgPrice = products.length > 0 ? Math.round(products.reduce((sum, p) => sum + p.price, 0) / products.length) : 0;
+        
+        document.getElementById('totalProducts').textContent = totalProducts;
+        document.getElementById('activeProducts').textContent = activeProducts;
+        document.getElementById('totalCategories').textContent = categories;
+        document.getElementById('avgPrice').textContent = '$' + avgPrice.toLocaleString();
+      }
+      
+      function showAddProductModal() {
+        document.getElementById('modalTitle').textContent = 'Agregar Producto';
+        document.getElementById('productForm').reset();
+        document.getElementById('productId').value = '';
+        $('#productModal').modal('show');
+      }
+      
+      function editProduct(id) {
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+        
+        document.getElementById('modalTitle').textContent = 'Editar Producto';
+        document.getElementById('productId').value = product.id;
+        document.getElementById('productName').value = product.name;
+        document.getElementById('productPrice').value = product.price;
+        document.getElementById('productCategory').value = product.category;
+        document.getElementById('productStatus').value = product.status;
+        document.getElementById('productDescription').value = product.description;
+        document.getElementById('productImage').value = product.image;
+        document.getElementById('productIngredients').value = product.ingredients || '';
+        
+        $('#productModal').modal('show');
+      }
+      
+      function saveProduct() {
+        const id = document.getElementById('productId').value;
+        const name = document.getElementById('productName').value;
+        const price = parseInt(document.getElementById('productPrice').value);
+        const category = document.getElementById('productCategory').value;
+        const status = document.getElementById('productStatus').value;
+        const description = document.getElementById('productDescription').value;
+        const image = document.getElementById('productImage').value;
+        const ingredients = document.getElementById('productIngredients').value;
+        
+        if (!name || !price || !category || !status) {
+          alert('Por favor, completa todos los campos obligatorios');
+          return;
+        }
+        
+        const productData = {
+          name,
+          price,
+          category,
+          status,
+          description,
+          image,
+          ingredients
+        };
+        
+        if (id) {
+          // Editar producto existente
+          const index = products.findIndex(p => p.id === parseInt(id));
+          if (index !== -1) {
+            products[index] = { ...products[index], ...productData };
+            alert('Producto actualizado correctamente');
+          }
+        } else {
+          // Agregar nuevo producto
+          const newId = Math.max(...products.map(p => p.id), 0) + 1;
+          products.push({ id: newId, ...productData });
+          alert('Producto agregado correctamente');
+        }
+        
+        $('#productModal').modal('hide');
+        loadProducts();
+        updateStats();
+      }
+      
+      function deleteProduct(id) {
+        if (confirm('¿Estás seguro de que quieres eliminar este producto?')) {
+          products = products.filter(p => p.id !== id);
+          alert('Producto eliminado correctamente');
+          loadProducts();
+          updateStats();
+        }
+      }
+      
+      function filterProducts() {
+        const searchTerm = document.getElementById('searchProduct').value.toLowerCase();
+        const categoryFilter = document.getElementById('categoryFilter').value;
+        const statusFilter = document.getElementById('statusFilter').value;
+        
+        const filteredProducts = products.filter(product => {
+          const matchesSearch = product.name.toLowerCase().includes(searchTerm) ||
+                               product.description.toLowerCase().includes(searchTerm);
+          const matchesCategory = !categoryFilter || product.category === categoryFilter;
+          const matchesStatus = !statusFilter || product.status === statusFilter;
+          
+          return matchesSearch && matchesCategory && matchesStatus;
+        });
+        
+        const productsList = document.getElementById('productsList');
+        productsList.innerHTML = '';
+        
+        filteredProducts.forEach(product => {
+          const productCard = createProductCard(product);
+          productsList.appendChild(productCard);
+        });
+      }
+      
+      function logout() {
+        localStorage.removeItem('userLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userData');
+        alert('Has cerrado sesión correctamente');
+        window.location.href = 'index.html';
+      }
+    </script>
+  </body>
+</html>

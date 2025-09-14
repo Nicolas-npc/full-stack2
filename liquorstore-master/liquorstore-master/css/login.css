@@ -1,0 +1,138 @@
+/* Estilos para la página de Login */
+.login-section {
+  padding: 100px 0;
+  background-image: url('https://tb-static.uber.com/prod/enhanced-images/image-touchup-v1/7b8e308f0301a2eeb98d7cdeb873fa9d/dece2b2baabfc1ea2263c7932e3d4f64.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+}
+
+.login-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.login-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+.login-container {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.login-image {
+  background: linear-gradient(45deg, #4a90e2, #2c5aa0);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  padding: 40px;
+}
+
+.login-form {
+  padding: 60px 40px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-control {
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.btn-login {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+  color: white;
+}
+
+.social-login {
+  margin-top: 30px;
+}
+
+.social-btn {
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 5px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: #666;
+  display: inline-block;
+  width: 45%;
+}
+
+.social-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+  text-decoration: none;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 30px;
+  color: #666;
+}
+
+.register-link a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+.back-home {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  z-index: 1000;
+}
+
+.back-home:hover {
+  color: #4a90e2;
+  text-decoration: none;
+}

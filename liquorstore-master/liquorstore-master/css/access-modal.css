@@ -1,0 +1,277 @@
+/* Estilos para el modal de acceso rápido */
+.access-modal {
+  display: none;
+  position: fixed;
+  z-index: 10001;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.access-modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.access-modal-content {
+  background: white;
+  border-radius: 15px;
+  padding: 0;
+  max-width: 400px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+.access-modal-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 15px 15px 0 0;
+  text-align: center;
+  position: relative;
+}
+
+.access-modal-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.access-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.access-modal-close:hover {
+  color: #4a90e2;
+  transform: scale(1.1);
+}
+
+.access-modal-body {
+  padding: 30px;
+}
+
+.access-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.access-option {
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.access-option:hover {
+  text-decoration: none;
+  color: inherit;
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.access-option i {
+  font-size: 24px;
+}
+
+.access-option-text h4 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.access-option-text p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.access-option.register {
+  border-color: #3498db;
+}
+
+.access-option.register:hover {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+  border-color: #2980b9;
+  box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+}
+
+.access-option.login {
+  border-color: #4a90e2;
+}
+
+.access-option.login:hover {
+  background: linear-gradient(135deg, #4a90e2 0%, #2c5aa0 100%);
+  border-color: #2c5aa0;
+  box-shadow: 0 10px 30px rgba(254, 202, 87, 0.3);
+}
+
+/* Botón flotante de acceso */
+.floating-access-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-access-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+}
+
+.floating-access-btn i {
+  animation: pulse 2s infinite;
+}
+
+/* Enlaces de acceso en el footer */
+.footer-access-links {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 20px 0;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.footer-access-links h5 {
+  color: white;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-access-links .access-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-access-links .access-links a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-access-links .access-links a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #4a90e2;
+  color: #4a90e2;
+  transform: translateY(-2px);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .access-modal-content {
+    width: 95%;
+    margin: 20px;
+  }
+  
+  .access-option {
+    padding: 15px;
+  }
+  
+  .access-option i {
+    font-size: 20px;
+  }
+  
+  .access-option-text h4 {
+    font-size: 16px;
+  }
+  
+  .access-option-text p {
+    font-size: 12px;
+  }
+  
+  .floating-access-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .footer-access-links .access-links {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .footer-access-links .access-links a {
+    width: 200px;
+    justify-content: center;
+  }
+}
